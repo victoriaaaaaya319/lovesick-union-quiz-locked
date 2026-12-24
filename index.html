@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>心理測驗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=20261224b" />
+</head>
+<body class="cover">
+  <div class="bg-words" aria-hidden="true">
+    <span>LOVESiCK UNION</span><span>LOVESiCK UNION</span><span>LOVESiCK UNION</span>
+    <span>LOVESiCK UNION</span><span>LOVESiCK UNION</span><span>LOVESiCK UNION</span>
+  </div>
+  <div class="float-heart h1" aria-hidden="true">💖</div>
+  <div class="float-heart h2" aria-hidden="true">💜</div>
+  <div class="float-heart h3" aria-hidden="true">💖</div>
+
+  <!-- 只在封面出現的裝飾 -->
+  <img class="deco deco-shen" src="images/deco-shen.webp" alt="" />
+  <img class="deco deco-ruan" src="images/deco-ruan.webp" alt="" />
+  <img class="deco deco-heart" src="images/deco-heart.webp" alt="" />
+  <img class="deco deco-hearts" src="images/deco-hearts.webp" alt="" />
+
+  <main class="card">
+    <span class="frame-shine" aria-hidden="true"></span>
+    <!-- 開始畫面 -->
+    <section id="screen-start" class="screen active">
+      <img class="logo" src="images/logo.webp" width="1000" height="381" alt="癡情工會" />
+      <h1 id="quiz-title" class="neon"></h1>
+      <p id="quiz-subtitle" class="muted"></p>
+      <button id="btn-start" class="btn primary"></button>
+      <p id="stats-note" class="stats-note" hidden>作答會匿名統計，不會記錄個人資料</p>
+    </section>
+
+    <!-- 題目畫面 -->
+    <section id="screen-question" class="screen">
+      <div class="progress"><div id="progress-bar"></div></div>
+      <p id="q-count" class="eyebrow"></p>
+      <h2 id="q-text"></h2>
+      <p id="q-hint" class="hint"></p>
+      <div id="q-options" class="options"></div>
+      <button id="btn-next" class="btn primary" hidden>下一題 →</button>
+      <button id="btn-back" class="btn link">← 上一題</button>
+    </section>
+
+    <!-- 結果畫面 -->
+    <section id="screen-result" class="screen">
+      <div id="r-heart" class="photo photo-empty" aria-label="照片準備中"><span>💖</span></div>
+      <img id="r-photo" class="photo" alt="" hidden />
+      <div class="result-panel">
+        <span class="frame-shine" aria-hidden="true"></span>
+        <p class="eyebrow result-eyebrow">今年耶誕節與你度過的是</p>
+        <h2 id="r-name" class="neon result-name"></h2>
+        <p id="r-message" class="result-message personal"></p>
+        <p id="r-cta" class="result-message"></p>
+        <p id="r-tag" class="tag"></p>
+        <p id="r-desc"></p>
+        <button id="r-unlock" class="btn primary"></button>
+        <a id="r-renew" class="btn renew" target="_blank" rel="noopener"></a>
+      </div>
+      <button id="btn-restart" class="btn link restart-light">再測一次</button>
+    </section>
+  </main>
+
+  <!-- 過場動畫 -->
+  <div id="intro" class="intro" tabindex="-1" hidden>
+    <div class="intro-lights" aria-hidden="true"></div>
+    <div id="intro-lines" class="intro-lines"></div>
+    <div class="intro-art intro-bed" aria-hidden="true"><span class="bed">🛌</span><span class="zzz">💤</span></div>
+    <div class="intro-art intro-tree" aria-hidden="true"><span class="tree">🎄</span></div>
+    <div class="intro-art intro-gift" aria-hidden="true"><span class="present">🎁</span></div>
+    <div class="intro-art intro-plan" aria-hidden="true"><span class="smile">😊</span></div>
+    <p class="intro-skip">點一下畫面可以跳過</p>
+  </div>
+
+  <!-- 彈跳視窗 -->
+  <div id="popup" class="popup" hidden>
+    <div class="popup-box">
+      <div class="heart-big">👀</div>
+      <p id="popup-text"></p>
+      <button id="popup-ok" class="btn primary">好啦好啦</button>
+    </div>
+  </div>
+
+  <script src="quiz-data.js?v=20261224b"></script>
+  <script src="app.js?v=20261224b"></script>
+</body>
+</html>

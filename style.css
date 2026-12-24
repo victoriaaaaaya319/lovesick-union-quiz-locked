@@ -1,0 +1,490 @@
+/* ============ 癡情工會配色 ============ */
+:root {
+  --magenta: #ff28d7;      /* 背景桃紅 */
+  --pink: #ff8ee6;         /* 淺桃紅 */
+  --blush: #ffdef9;        /* 粉色卡片底 */
+  --purple: #6b3cf0;       /* 紫色強調 */
+  --purple-dark: #3d1a8f;
+  --neon: #4dff6a;         /* 螢光綠 */
+  --neon-dark: #0b5a1c;    /* 螢光綠的深綠描邊 */
+  --ink: #3a1450;          /* 內文字色 */
+}
+
+/* 字型：由 tools/make-fonts.py 產生 */
+@font-face {
+  font-family: "BodyFont"; /* 思源黑體 Noto Sans Mono CJK TC */
+  src: url("fonts/body.woff2?v=4") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "TitleFont"; /* 源柔ゴシック／GenJyuuGothic Monospace Heavy */
+  src: url("fonts/title.woff2?v=4") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px;
+  font-family: "BodyFont", "Microsoft JhengHei", "PingFang TC", sans-serif;
+  background: linear-gradient(180deg, var(--blush) 0%, var(--magenta) 100%);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* 背景浮水印字 */
+.bg-words {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  pointer-events: none;
+  z-index: 0;
+}
+.bg-words span {
+  font-family: "Righteous", sans-serif;
+  font-size: clamp(48px, 12vw, 120px);
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.35);
+  line-height: 1;
+}
+.bg-words span:nth-child(even) { transform: translateX(-20%); }
+
+.float-heart { position: fixed; font-size: 44px; z-index: 0; animation: bob 3s ease-in-out infinite; filter: drop-shadow(0 6px 8px rgba(120, 0, 90, 0.35)); }
+.float-heart.h1 { top: 8%; right: 10%; }
+.float-heart.h2 { top: 12%; left: 8%; font-size: 30px; animation-delay: 0.8s; }
+.float-heart.h3 { bottom: 10%; left: 12%; font-size: 52px; animation-delay: 1.5s; }
+@keyframes bob { 50% { transform: translateY(-10px) rotate(-8deg); } }
+
+/* 卡片：像工友證的壓克力卡 */
+.card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+  text-align: center;
+}
+/* 白色卡片外觀：一般畫面套在整張卡片，結果頁只套在下半部 */
+.card:not(.bare), .result-panel {
+  /* 鉻金屬框：邊框是銀灰反光，圓管的明暗由下面的 ::before、::after 疊上去 */
+  background:
+    linear-gradient(180deg, #ffffff 0%, var(--blush) 100%) padding-box,
+    conic-gradient(from 0deg,
+      #e4e4ea 0%, #ffffff 5%, #4a4752 9%, #0c0b10 12%, #6b6875 15%, #ffffff 19%, #b4b2be 24%,
+      #ffffff 29%, #55525e 34%, #09080c 38%, #77747f 41%, #ffffff 45%, #a3a1ad 49%, #f5f5f9 54%,
+      #45424d 59%, #0c0b10 62%, #6b6875 65%, #ffffff 69%, #bdbbc6 74%, #ffffff 79%,
+      #504d59 84%, #09080c 88%, #77747f 91%, #ffffff 95%, #e4e4ea 100%) border-box;
+  border: 6px solid transparent;
+  border-radius: 20px;
+  padding: 33px 24px 26px;
+  box-shadow:
+    /* 上下內側陰影：讓上緣和下緣有厚度 */
+    inset 0 3px 3px rgba(70, 58, 98, 0.6),
+    inset 0 9px 12px -4px rgba(90, 50, 120, 0.4),
+    inset 0 -3px 3px rgba(70, 58, 98, 0.6),
+    inset 0 -9px 12px -4px rgba(90, 50, 120, 0.4),
+    0 3px 5px rgba(60, 20, 80, 0.5),          /* 框底下貼著的陰影 */
+    0 20px 50px rgba(120, 0, 100, 0.35);
+}
+
+/* 圓管感：外緣和內緣往中間漸暗，中間自然留下一道亮光 */
+.card:not(.bare)::before, .card:not(.bare)::after,
+.result-panel::before, .result-panel::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.card:not(.bare)::before, .result-panel::before { /* 內緣 */
+  inset: 0;
+  border-radius: 14px;
+  box-shadow: 0 0 2.5px 0.5px rgba(14, 10, 26, 0.9);
+}
+.card:not(.bare)::after, .result-panel::after { /* 外緣 */
+  inset: -6px;
+  border-radius: 20px;
+  box-shadow:
+    inset 0 0 2.5px 0.5px rgba(14, 10, 26, 0.85),
+    inset -1px -1px 2px rgba(14, 10, 26, 0.45);
+}
+
+/* 金屬框正中間的柔化白線（邊框 6px，線的中心在 3px 處） */
+.frame-shine {
+  position: absolute;
+  inset: -4px;
+  border: 2px solid #fff;
+  border-radius: 18px;
+  filter: blur(0.7px);
+  pointer-events: none;
+}
+.card.bare > .frame-shine { display: none; }
+
+.screen { display: none; }
+.screen.active { display: block; animation: pop 0.35s ease; }
+@keyframes pop { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+/* 螢光綠描邊大字 */
+.neon {
+  font-family: "TitleFont", "BodyFont", sans-serif;
+  color: var(--neon);
+  -webkit-text-stroke: 6px var(--neon-dark);
+  paint-order: stroke fill;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-shadow: 0 4px 0 var(--neon-dark);
+}
+
+.eyebrow {
+  font-family: "Righteous", "BodyFont", sans-serif;
+  color: var(--purple);
+  letter-spacing: 2px;
+  font-size: 14px;
+  margin: 4px 0;
+}
+h1 { font-size: 32px; line-height: 1.35; margin: 8px 0 12px; }
+h2 { font-size: 21px; margin: 6px 0 8px; line-height: 1.5; }
+#q-text { white-space: pre-line; font-size: clamp(16px, 4.4vw, 19px); }
+[hidden] { display: none !important; }
+
+.popup {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(60, 0, 60, 0.55);
+  animation: pop 0.25s ease;
+}
+.popup-box {
+  width: 100%;
+  max-width: 340px;
+  background: #fff;
+  border: 4px solid var(--neon-dark);
+  outline: 3px solid var(--neon);
+  border-radius: 24px;
+  padding: 24px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 900;
+}
+.popup-box p { margin: 8px 0 0; white-space: pre-line; }
+.muted { color: #7a4f8a; }
+.hint { color: var(--magenta); font-weight: 700; font-size: 14px; margin: 0 0 14px; min-height: 1em; }
+
+.btn {
+  display: block;
+  width: 100%;
+  border: none;
+  border-radius: 999px;
+  padding: 14px 16px;
+  font-size: 17px;
+  font-family: inherit;
+  font-weight: 900;
+  cursor: pointer;
+  text-decoration: none;
+  margin-top: 16px;
+}
+.btn.primary {
+  background: var(--purple);
+  color: #fff;
+  box-shadow: 0 5px 0 var(--purple-dark);
+}
+.btn.primary:hover { filter: brightness(1.1); }
+.btn.primary:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--purple-dark); }
+.btn.primary:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn.link { background: none; color: #9a6aa8; font-weight: 500; font-size: 15px; }
+.btn.link:hover { color: var(--ink); }
+
+/* 1fr：同一題的選項框都跟最高的那個一樣高 */
+.options { display: grid; gap: 10px; grid-auto-rows: 1fr; }
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px; /* 都是一行字時的高度；有兩行字的題目會整題一起變高 */
+  line-height: 1.4;
+  border: 3px solid var(--pink);
+  background: #fff;
+  border-radius: 16px;
+  padding: 8px 16px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.opt-key {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--blush);
+  color: var(--purple);
+  font-size: 15px;
+  line-height: 28px;
+  text-align: center;
+}
+/* inline-block：跟大字同一行，放不下就整段換行，不會從中間斷開 */
+.opt-note { display: inline-block; font-size: 13px; font-weight: 500; opacity: 0.7; }
+.opt-label { white-space: pre-line; }
+.opt-note.below { display: block; }
+@media (max-width: 480px) {
+  .option { padding: 8px 12px; gap: 8px; font-size: 15px; }
+  .opt-key { width: 24px; height: 24px; line-height: 24px; font-size: 13px; }
+  .opt-note { font-size: 12px; }
+}
+.option:hover { border-color: var(--magenta); }
+.option.picked {
+  border-color: var(--magenta);
+  background: #ffb8ef;
+}
+.option.picked .opt-key { background: var(--magenta); color: #fff; font-size: 0; }
+.option.picked .opt-key::after { content: "✓"; font-size: 15px; }
+
+.progress { height: 10px; background: #fff; border: 2px solid var(--purple); border-radius: 6px; overflow: hidden; margin-bottom: 10px; }
+#progress-bar { height: 100%; width: 0; background: var(--magenta); transition: width 0.3s; }
+
+.heart-big { font-size: 72px; line-height: 1; margin: 6px 0; filter: drop-shadow(0 8px 10px rgba(200, 0, 150, 0.35)); }
+.result-name { font-size: 40px; margin: 4px 0; }
+.tag {
+  display: inline-block;
+  background: var(--magenta);
+  color: #fff;
+  font-weight: 900;
+  border-radius: 999px;
+  padding: 4px 14px;
+  margin: 4px 0 6px;
+}
+
+
+/* 結果頁：行動員照片 */
+.result-eyebrow { font-size: 16px; font-weight: 700; letter-spacing: 1px; }
+.photo {
+  display: block;
+  width: 72%;
+  max-width: 260px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  margin: 10px auto 6px;
+  border-radius: 50%;
+  border: 5px solid #fff;
+  /* 外圈桃紅框用 box-shadow 做，舊版 Safari 的 outline 不會跟著變圓 */
+  box-shadow: 0 0 0 3px var(--magenta), 0 10px 24px rgba(200, 0, 150, 0.3);
+}
+
+.result-message {
+  margin: 10px 4px 0;
+  font-size: 15px;
+  line-height: 1.7;
+  white-space: pre-line;
+  word-break: keep-all; /* 手機放不下時只在標點後換行 */
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+/* 行動員專屬小語：紫色粗體；長句照一般方式換行，各行長度盡量平均 */
+.result-message.personal { color: #6414d7; font-weight: 700; word-break: normal; text-wrap: balance; }
+.result-message.personal + .result-message { margin-top: 16px; }
+.result-message .nowrap { white-space: nowrap; }
+.result-message .kaomoji { font-family: "Segoe UI", system-ui, sans-serif; } /* 顏文字用系統字型，符號才不會散開 */
+
+/* 還沒放照片時的空框 */
+.photo-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: repeating-linear-gradient(45deg, #ffe3f5 0 14px, #ffd0ee 14px 28px);
+  font-size: 64px;
+}
+.photo-empty span { filter: drop-shadow(0 8px 10px rgba(200, 0, 150, 0.35)); }
+
+/* 結果頁：標語與照片直接放在桃紅背景上 */
+.card.bare .photo { position: relative; z-index: 2; margin-top: 8px; margin-bottom: -44px; }
+.result-panel { position: relative; padding-top: 56px; }
+.btn.restart-light { color: #fff; text-shadow: 0 1px 2px rgba(80, 0, 80, 0.5); }
+.btn.restart-light:hover { color: #fff; text-decoration: underline; }
+
+/* 不開放下載時，取代下載按鈕的文字 */
+
+/* ============ 過場動畫 ============ */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  padding: 24px;
+  overflow: hidden;
+  text-align: center;
+  cursor: pointer;
+  outline: none;
+  animation: intro-in 0.4s ease both;
+}
+.intro.leaving { animation: intro-out 0.48s ease both; pointer-events: none; }
+@keyframes intro-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes intro-out { from { opacity: 1; } to { opacity: 0; } }
+
+/* 清晨版：紫色漸層（主色 #6414d7），白字 */
+.intro.dawn { background: linear-gradient(180deg, #3a0a86 0%, #6414d7 48%, #a45cf5 100%); }
+.intro.dawn .intro-lines p, .intro.dawn .intro-skip {
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(35, 0, 90, 0.55); /* 柔柔的深紫陰影 */
+}
+.intro.dawn .intro-lines p { letter-spacing: 1px; }
+
+.intro-lines { position: relative; }
+.intro-lines p {
+  margin: 0 0 14px;
+  font-size: clamp(18px, 5.2vw, 26px);
+  font-weight: 700;
+  line-height: 1.6;
+  animation: line-in 0.72s ease both;
+}
+@keyframes line-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+.intro-art { display: none; }
+.intro.dawn .intro-bed, .intro.xmas .intro-tree { display: block; }
+.intro-bed { position: relative; font-size: clamp(88px, 26vw, 128px); line-height: 1; }
+.bed { display: inline-block; animation: breathe 1.92s ease-in-out infinite; }
+.zzz { position: absolute; top: -0.25em; right: -0.35em; font-size: 0.42em; animation: bob 1.92s ease-in-out infinite; transition: opacity 0.24s; }
+@keyframes breathe { 50% { transform: scale(1.04); } }
+/* 最後一行出現時：被叫醒，床抖一下、💤 消失 */
+.intro.wake .bed { animation: shake 0.4s ease 2; }
+.intro.wake .zzz { opacity: 0; }
+@keyframes shake { 20%, 60% { transform: rotate(-6deg); } 40%, 80% { transform: rotate(6deg); } }
+
+.intro-skip { position: absolute; bottom: 24px; margin: 0; font-size: 13px; color: #3f6f98; }
+
+/* 耶誕版：螢光綠底、黑字、燈串、耶誕樹 */
+.intro.xmas {
+  background: #19fa14;
+  color: #000;
+}
+.intro.xmas .intro-lines p:last-child { font-size: clamp(24px, 7.4vw, 38px); }
+.intro.xmas .intro-skip { color: #000; }
+.intro-lights { display: none; }
+.intro.xmas .intro-lights {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 46px;
+  border-top: 6px solid #c8102e;
+  background:
+    radial-gradient(circle at 20px 20px, #ff5a6e 0 8px, rgba(255, 90, 110, 0.35) 9px 13px, transparent 14px),
+    radial-gradient(circle at 60px 26px, #ffd84d 0 8px, rgba(255, 216, 77, 0.35) 9px 13px, transparent 14px),
+    radial-gradient(circle at 100px 20px, #7fe0ff 0 8px, rgba(127, 224, 255, 0.35) 9px 13px, transparent 14px);
+  background-size: 120px 46px;
+  animation: twinkle 0.96s ease-in-out infinite;
+}
+@keyframes twinkle { 50% { filter: brightness(1.5); opacity: 0.65; } }
+.intro-tree { position: relative; white-space: nowrap; line-height: 1; }
+.tree { display: inline-block; font-size: clamp(120px, 36vw, 180px); transform-origin: 50% 100%; animation: sway 2.4s ease-in-out infinite; }
+.intro.gift .intro-tree { display: none; }
+.intro.gift .intro-gift { display: block; }
+.present { display: inline-block; font-size: clamp(100px, 30vw, 150px); line-height: 1; animation: present-in 0.56s ease both; }
+.intro.xmas.gift .intro-lines p:last-child { font-size: clamp(20px, 6vw, 32px); }
+.intro.swap .intro-lines, .intro.swap .intro-art { opacity: 0; transition: opacity 0.24s; }
+/* 出現「你可以決定…」時：禮物搖一搖、發光 */
+.intro.gift.wake .present { animation: shake 0.4s ease 2; filter: drop-shadow(0 0 22px rgba(255, 255, 255, 0.95)); }
+@keyframes present-in { from { opacity: 0; transform: translateY(-40px) scale(0.6); } 70% { transform: translateY(0) scale(1.1); } to { opacity: 1; transform: none; } }
+@keyframes sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+/* 出現「今天是耶誕節」時：樹彈一下、發光 */
+.intro.xmas.wake .tree { animation: tree-pop 0.56s ease; filter: drop-shadow(0 0 22px rgba(255, 255, 255, 0.95)); }
+@keyframes tree-pop { 40% { transform: scale(1.18); } 70% { transform: scale(0.96); } }
+
+/* 笑臉版：淺粉底、紫字 */
+.intro.plan { background: var(--blush); color: var(--purple-dark); }
+.intro.plan .intro-plan { display: block; }
+.intro.plan .intro-lines p:last-child { color: var(--purple); font-size: clamp(22px, 6.6vw, 34px); }
+.intro.plan .intro-skip { color: #7a4f8a; }
+.smile { display: inline-block; font-size: clamp(100px, 30vw, 150px); line-height: 1; }
+/* 字先出來，笑臉等最後一行出現後才掉下來 */
+.intro.plan:not(.wake) .smile { opacity: 0; }
+.intro.plan.wake .smile { animation: present-in 0.56s ease 0.3s both; }
+
+/* 手機設定「減少動態效果」的人：不晃動，文字照樣出現 */
+@media (prefers-reduced-motion: reduce) {
+  .bed, .zzz, .intro.wake .bed { animation: none; }
+  .intro.xmas .intro-lights, .tree, .intro.xmas.wake .tree, .present, .intro.gift.wake .present, .smile, .intro.plan.wake .smile { animation: none; }
+}
+
+/* ============ 金屬框的星芒反光 ============ */
+.glint {
+  position: absolute;
+  z-index: 3;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  pointer-events: none;
+  /* 橫、直兩道光芒加中間的亮點 */
+  background:
+    radial-gradient(closest-side, #fff 0%, rgba(255, 255, 255, 0.9) 45%, transparent 100%) center / 100% 9% no-repeat,
+    radial-gradient(closest-side, #fff 0%, rgba(255, 255, 255, 0.9) 45%, transparent 100%) center / 9% 100% no-repeat,
+    radial-gradient(closest-side, #fff 0%, #fff 35%, transparent 100%) center / 32% 32% no-repeat;
+  filter: drop-shadow(0 0 3px rgba(168, 110, 255, 0.95));
+  animation: glint 0.9s ease-in-out both;
+}
+@keyframes glint {
+  0%, 100% { opacity: 0; transform: scale(0.2) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(20deg); }
+}
+
+/* ============ 選項噴發 emoji ============ */
+.burst { position: fixed; inset: 0; z-index: 15; overflow: hidden; pointer-events: none; }
+.burst span { position: absolute; line-height: 1; margin: -0.5em 0 0 -0.5em; animation: burst 1.4s both; }
+@keyframes burst {
+  0% { transform: translate(0, 0) scale(0.3); opacity: 0; animation-timing-function: cubic-bezier(0.1, 0.7, 0.4, 1); }
+  10% { opacity: 1; }
+  40% { transform: translate(calc(var(--x) * 0.7), var(--up)) rotate(calc(var(--turn) * 0.5)) scale(1); opacity: 1; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+  100% { transform: translate(var(--x), 60vh) rotate(var(--turn)) scale(1); opacity: 0.9; }
+}
+
+/* 封面：標準字跨在金屬框上緣 */
+.logo {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: calc(100% + 40px);
+  max-width: none;
+  height: auto;
+  margin: -100px -20px 6px;
+}
+.cover .card { margin-top: 56px; } /* 留給突出框外的標準字，矮螢幕才不會被切到 */
+/* 封面裝飾：封面用這組，其他頁維持原本的 emoji 愛心 */
+.deco { display: none; position: fixed; z-index: 0; pointer-events: none; }
+.cover .deco { display: block; }
+.cover .float-heart { display: none; }
+.deco-shen { top: 0; left: 9%; width: clamp(96px, 26vw, 150px); }
+.deco-ruan { top: 5%; right: 5%; width: clamp(70px, 18vw, 120px); animation: bob 3.4s ease-in-out infinite; }
+.deco-heart { bottom: 9%; right: 9%; width: clamp(70px, 19vw, 120px); animation: bob 3s ease-in-out 0.8s infinite; }
+.deco-hearts { bottom: 3%; left: 0; width: clamp(150px, 42vw, 260px); }
+
+/* 開始頁：內文照資料裡的換行 */
+#quiz-subtitle { white-space: pre-line; line-height: 1.75; margin: 0 0 18px; }
+
+.btn-emoji {
+  display: inline-block;
+  margin-left: 6px;
+  filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff);
+}
+
+/* 開始頁：匿名統計的告知 */
+.stats-note { margin: 14px 0 0; font-size: 12px; color: #7a4f8a; }
+
+/* 結果頁：續約按鈕，桃紅色跟下載按鈕區分 */
+.btn.renew { margin-top: 14px; background: var(--magenta); color: #fff; box-shadow: 0 5px 0 #b3008f; }
