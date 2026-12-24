@@ -312,15 +312,9 @@
     $("btn-start").appendChild(span);
   }
   $("stats-note").hidden = !quiz.statsUrl;
-  // 結果頁的兩顆按鈕：上面那顆只跳提示，請人按下面那顆去升級
-  $("r-unlock").textContent = quiz.unlock.label;
-  $("r-unlock").onclick = () => {
-    track("unlock");
-    popup(quiz.unlock.popup, () => $("r-renew").focus());
-  };
-  $("r-renew").textContent = quiz.renew.label;
-  $("r-renew").href = quiz.renew.url;
-  $("r-renew").onclick = () => track("renew");
+  $("r-upgrade").textContent = quiz.upgrade.label;
+  $("r-upgrade").href = quiz.upgrade.url;
+  $("r-upgrade").onclick = () => track("upgrade");
   document.title = quiz.title.replace("\n", "");
 
   $("btn-start").onclick = () => {

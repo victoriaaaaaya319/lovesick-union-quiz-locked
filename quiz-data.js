@@ -30,9 +30,8 @@ window.QUIZ = {
   // 結果頁統一的 CTA：每個人都看得到，放在行動員專屬小語（下面 results 裡的 message）後面
   // message 裡用 [ ] 包起來的部分不會被拆成兩行（顏文字用），畫面上不會出現 [ ]
   resultMessage: "這些語音訊息是專屬真金工友的\n如果你還是白銀工友，歡迎升級真金立即解鎖",
-  // 結果頁的兩顆按鈕：unlock 點了會跳出 popup 這段話，請人按下面的 renew；renew 會開 url
-  unlock: { label: "升級真心解鎖祝福", popup: "請點擊下方的升級按鈕\n升級真金工友，解鎖祝福" },
-  renew: { label: "2027 立即續約真金工友", url: "https://s.no8.io/link/channels/RBE3uqEn3g" },
+  // 結果頁的按鈕，點了直接開 url
+  upgrade: { label: "升級真金解鎖祝福", url: "https://s.no8.io/link/channels/RBE3uqEn3g" },
 
   questions: [
     {
